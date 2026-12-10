@@ -1,3 +1,4 @@
+ط العربي والتمرير السلس */
 body {
   font-family: 'Tajawal', sans-serif;
   overflow-x: hidden;
@@ -7,15 +8,68 @@ html {
   scroll-behavior: smooth;
 }
 
+/* 2. تلوين النص عند تحديده بالفأرة باللون الذهبي للعيادة */
+::selection {
+  background-color: #b4914b;
+  color: #ffffff;
+}
+
+/* 3. شريط تمرير جانبي مخصص بألوان العيادة */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #f7f7f5;
+}
+::-webkit-scrollbar-thumb {
+  background: #b4914b;
+  border-radius: 10px;
+}
+
+/* 4. تفاعل الأزرار (ارتفاع ناعم وظل ذهبي عند التمرير) */
 button, a {
   transition: all 0.3s ease;
 }
 
 button:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(180, 145, 75, 0.25);
+}
+
+/* 5. تفاعل البطاقات (إطار ذهبي وظل ناعم عند الوقوف عليها) */
+section div[class*="rounded"] {
+  transition: all 0.35s ease;
 }
 
 section div[class*="rounded"]:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
   border-color: #b4914b;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.06);
+}
+/* 6. خط ذهبي أنيق تحت العناوين الرئيسية في الأقسام */
+section h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+}
+
+section h2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 60%;
+  height: 3px;
+  background-color: #b4914b;
+  border-radius: 5px;
+}
+
+/* 7. إطار ذهبي خفيف وثابت حول البطاقات والأيقونات */
+section div[class*="rounded"] {
+  border: 1px solid rgba(180, 145, 75, 0.35);
+}
+
+/* 8. تلوين الأيقونات (مثل الضرس والدرع) باللون الذهبي */
+svg {
+  color: #b4914b;
 }
