@@ -1,75 +1,719 @@
-ط العربي والتمرير السلس */
-body {
-  font-family: 'Tajawal', sans-serif;
-  overflow-x: hidden;
+/* =========================================
+   1. الإعدادات العامة وتصغير الهوامش
+   ========================================= */
+@import url('https://googleapis.com');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-/* 2. تلوين النص عند تحديده بالفأرة باللون الذهبي للعيادة */
-::selection {
-  background-color: #b4914b;
+body {
+  font-family: 'Tajawal', sans-serif;
+  min-height: 100vh;
+  background-color: #f7f7f5;
+  color: #20201f;
+  line-height: 1.5;
+  direction: rtl;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: inherit;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-muted {
+  color: #5e5e5a;
+}
+
+.container {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* =========================================
+   2. شريط الترحيب و رأس الصفحة
+   ========================================= */
+.top-bar {
+  border-bottom: 1px solid #d4d4cf;
+  background-color: #ececea;
+  padding: 0.5rem 1.25rem;
+  text-align: right;
+  font-size: 0.875rem;
+  letter-spacing: 0.025em;
+}
+
+.main-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid #cecec8;
+  background-color: rgba(247, 247, 245, 0.95);
+  backdrop-filter: blur(8px);
+}
+
+.header-content {
+  display: flex;
+  height: 5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: right;
+}
+
+.logo-img {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  border: 1px solid #20201f;
+  object-fit: cover;
+}
+
+.brand-text strong {
+  display: block;
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.brand-text span {
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: #666662;
+}
+
+.desktop-nav {
+  display: none;
+  align-items: center;
+  gap: 2rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.desktop-nav button:hover {
+  opacity: 0.7;
+}
+
+.btn-primary {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid #20201f;
+  background-color: #3d4a26;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: transparent;
+  color: #20201f;
+}
+
+/* قائمة التنقل للجوال */
+.mobile-menu-btn {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid #aaa9a3;
+}
+
+.mobile-nav {
+  border-top: 1px solid #cecec8;
+  background-color: #f7f7f5;
+  padding: 1.25rem;
+}
+
+.mobile-nav button {
+  display: block;
+  width: 100%;
+  border-bottom: 1px solid #deded9;
+  padding: 0.75rem 0;
+  text-align: right;
+  font-size: 1rem;
+}
+
+.mobile-nav .mobile-book-btn {
+  margin-top: 0.5rem;
+  border-bottom: none;
+  background-color: #3d4a26;
+  padding: 0.75rem;
+  text-align: center;
+  font-weight: 600;
   color: #ffffff;
 }
 
-/* 3. شريط تمرير جانبي مخصص بألوان العيادة */
-::-webkit-scrollbar {
-  width: 9px;
-}
-::-webkit-scrollbar-track {
-  background: #f7f7f5;
-}
-::-webkit-scrollbar-thumb {
-  background: #b4914b;
-  border-radius: 10px;
+/* =========================================
+   3. قسم الواجهة الترحيبية
+   ========================================= */
+.hero-section {
+  display: grid;
+  gap: 2.5rem;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
 }
 
-/* 4. تفاعل الأزرار (ارتفاع ناعم وظل ذهبي عند التمرير) */
-button, a {
-  transition: all 0.3s ease;
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 20px rgba(180, 145, 75, 0.25);
+.badge {
+  margin-bottom: 1.75rem;
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #aaa9a3;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
-/* 5. تفاعل البطاقات (إطار ذهبي وظل ناعم عند الوقوف عليها) */
-section div[class*="rounded"] {
-  transition: all 0.35s ease;
+.hero-title {
+  max-width: 42rem;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
-section div[class*="rounded"]:hover {
-  transform: translateY(-6px);
-  border-color: #b4914b;
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.06);
-}
-/* 6. خط ذهبي أنيق تحت العناوين الرئيسية في الأقسام */
-section h2 {
-  position: relative;
-  display: inline-block;
-  padding-bottom: 10px;
+.hero-desc {
+  margin-top: 1.75rem;
+  max-width: 36rem;
+  text-align: right;
+  font-size: 1.125rem;
+  line-height: 1.625;
+  color: #5e5e5a;
 }
 
-section h2::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 60%;
-  height: 3px;
-  background-color: #b4914b;
-  border-radius: 5px;
+.hero-actions {
+  margin-top: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
-/* 7. إطار ذهبي خفيف وثابت حول البطاقات والأيقونات */
-section div[class*="rounded"] {
-  border: 1px solid rgba(180, 145, 75, 0.35);
+.btn-solid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background-color: #3d4a26;
+  padding: 1rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  transition: opacity 0.2s ease;
 }
 
-/* 8. تلوين الأيقونات (مثل الضرس والدرع) باللون الذهبي */
-svg {
-  color: #b4914b;
+.btn-solid:hover {
+  opacity: 0.9;
+}
+
+.flip-icon {
+  transform: rotate(180deg);
+}
+
+.btn-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border: 2px solid #20201f;
+  padding: 1rem 1.5rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-outline:hover {
+  background-color: #20201f;
+  color: #ffffff;
+}
+
+.hero-features {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  font-size: 0.875rem;
+  color: #4e4e4b;
+}
+
+.hero-features span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* البطاقة الواجهة الجانبية */
+.hero-card-wrapper {
+  border: 2px solid #20201f;
+  background-color: #ececea;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+}
+
+.hero-card {
+  border: 1px solid #d9c5a0;
+  background-color: #faf7f2;
+  padding: 2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.card-logo {
+  margin-bottom: 1.25rem;
+  width: 11rem;
+  height: 11rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 2px solid #20201f;
+  background-color: #ffffff;
+  padding: 0.25rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.card-logo img {
+  height: 100%;
+  width: 100%;
+  border-radius: 9999px;
+  object-fit: cover;
+}
+
+.hero-card h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.hero-card .location {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: #666662;
+}
+
+.stats-grid {
+  margin-top: 2rem;
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  border-top: 1px solid #deded9;
+  padding-top: 1.5rem;
+}
+
+.stats-grid strong {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.stats-grid span {
+  font-size: 0.75rem;
+  color: #666662;
+}
+
+/*
+   4. تنسيفات الأقسام والبطاقات العامة
+   ========================================= */
+.section-white {
+  border-top: 1px solid #cecec8;
+  background-color: #ffffff;
+  padding: 5rem 0;
+}
+
+.section-base {
+  border-top: 1px solid #cecec8;
+  background-color: #f7f7f5;
+  padding: 5rem 0;
+}
+
+.section-header {
+  margin-bottom: 3rem;
+  text-align: right;
+}
+
+.section-subtitle {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  color: #9c7a3c;
+}
+
+.section-title {
+  margin-top: 0.5rem;
+  font-size: 1.875rem;
+  font-weight: 700;
+}
+
+.grid-3 {
+  display: grid;
+  gap: 2rem;
+}
+
+/* بطاقات الخدمات و التخصصات*/
+.service-card {
+  border: 1px solid #cecec8;
+  background-color: #f7f7f5;
+  padding: 2rem;
+}
+
+.service-icon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 2px solid #9c7a3c;
+  background-color: #faf7f2;
+  color: #3d4a26;
+  margin-bottom: 1.5rem;
+}
+
+.service-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+/* بطاقات الفريق الطبي */
+.doctor-card {
+  border: 1px solid #d9c5a0;
+  background-color: #faf7f2;
+  padding: 2rem;
+}
+
+.doctor-avatar {
+  margin-bottom: 1.25rem;
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border-radius: 9999px;
+  border: 2px solid #9c7a3c;
+  background-color: #ffffff;
+  color: #3d4a26;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.doctor-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.doctor-role {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #4e4e4b;
+}
+
+.doctor-exp {
+  margin-top: 1rem;
+  border-top: 1px solid #deded9;
+  padding-top: 1rem;
+  font-size: 0.75rem;
+  color: #666662;
+}
+
+/* =========================================
+   5. قسم مميزات العيادة ونموذج الحجز
+   ========================================= */
+.about-grid {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+.about-desc {
+  margin-top: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.625;
+  color: #5e5e5a;
+}
+
+.about-list {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.about-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.check-box {
+  margin-top: 0.25rem;
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid #20201f;
+}
+
+.about-item p {
+  font-size: 0.875rem;
+  color: #666662;
+}
+
+.booking-box {
+  border: 2px solid #20201f;
+  background-color: #f7f7f5;
+  padding: 1.5rem;
+}
+
+.booking-success {
+  min-height: 420px;
+  place-items: center;
+  text-align: center;
+}
+
+.success-icon {
+  margin: 0 auto;
+  display: grid;
+  width: 4rem;
+  height: 4rem;
+  place-items: center;
+  border-radius: 9999px;
+  border: 2px solid #20201f;
+}
+
+.booking-success h3 {
+  margin-top: 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.booking-success p {
+  margin: 0.75rem auto 0;
+  max-width: 24rem;
+  color: #62625e;
+}
+
+.reset-btn {
+  margin-top: 1.75rem;
+  border-bottom: 1px solid #20201f;
+  padding-bottom: 0.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.form-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.form-grid label {
+  display: block;
+  text-align: right;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+  margin-top: 0.5rem;
+  display: block;
+  width: 100%;
+  border: 1px solid #cecec8;
+  background-color: #ffffff;
+  padding: 0.75rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: #20201f;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.form-grid input:focus,
+.form-grid select:focus,
+.form-grid textarea:focus {
+  border-color: #3d4a26;
+}
+
+.form-grid textarea {
+  border-radius: 0.5rem;
+  border-color: #d1d5db;
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+.submit-btn {
+  margin-top: 1.5rem;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background-color: #3d4a26;
+  padding: 1rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  transition: opacity 0.2s ease;
+}
+
+.submit-btn:hover {
+  opacity: 0.9;
+}
+
+.form-note {
+    margin-top: 1rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #777772;
+}
+
+/* =========================================
+   6. تذييل الصفحة و معلومات التواصل
+   ========================================= */
+.main-footer {
+  background-color: #3d4a26;
+  color: #ffffff;
+}
+
+.footer-content {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.footer-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.footer-logo {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  border: 1px solid #d9c5a0;
+  object-fit: cover;
+}
+
+.footer-title {
+  font-size: 1.125rem;
+  color: #ffffff;
+}
+
+.footer-desc {
+  white-space: nowrap;
+  font-size: 11px;
+  color: #e5e5e0;
+}
+
+.footer-copy {
+  margin-top: 0.5rem;
+  width: 100%;
+  white-space: nowrap;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 1rem;
+  font-size: 10px;
+  color: #d4d4cf;
+}
+
+/* =========================================
+   7. التجاوب مع الشاشات (Responsive)
+   ========================================= */
+@media (min-width: 640px) {
+  .hero-title {
+    font-size: 1.875rem;
+  }
+  .section-title {
+    font-size: 2.25rem;
+  }
+  .booking-box {
+    padding: 2rem;
+  }
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .full-span {
+    grid-column: span 2;
+  }
+  .footer-desc {
+    font-size: 0.875rem;
+  }
+  .footer-copy {
+    font-size: 0.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .desktop-nav,
+  .desktop-btn {
+    display: flex;
+  }
+  .mobile-menu-btn,
+  .mobile-nav {
+    display: none !important;
+  }
+  .hero-section {
+    grid-template-columns: 1.05fr 0.95fr;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .about-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  .hero-title {
+    font-size: 2.25rem;
+  }
 }
