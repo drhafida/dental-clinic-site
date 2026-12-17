@@ -23,17 +23,42 @@ function toggleMenu() {
   document.getElementById('icon-close').classList.toggle('hidden');
 }
 
-// 3. دالة إرسال نموذج حجز الموعد وإظهار رسالة التأكيد
+// 3. دالة إرسال نموذج حجز الموعد إلى واتساب وإظهار رسالة التأكيد
 function submitAppointment(event) {
   event.preventDefault();
   const form = document.getElementById('booking-form');
   const successBox = document.getElementById('booking-success');
 
+  // جلب البيانات التي أدخلها المريض في الحقول
+  const inputs = form.querySelectorAll('input, select, textarea');
+  const name = inputs[0]?.value || 'غير محدد';
+  const phone = inputs[1]?.value || 'غير محدد';
+  const service = inputs[2]?.value || 'غير محدد';
+  const date = inputs[3]?.value || 'غير محدد';
+  const notes = inputs[4]?.value || 'لا توجد ملاحظات';
+
+  // رقم واتساب العيادة بصيغة دولية بدون + أو أصفار (استبدله برقم العيادة الفعلي)
+  const clinicWhatsApp = "966593093795";
+
+  // تنسيق رسالة الحجز
+  const message = 
+    `مرحباً عيادات الزيتونة الذهبية، أرغب في حجز موعد:\n\n` +
+    `👤 *الاسم:* ${name}\n` +
+    `📱 *رقم الجوال:* ${phone}\n` +
+    `🦷 *الخدمة:* ${service}\n` +
+    `📅 *التاريخ:* ${date}\n` +
+    `📝 *ملاحظات:* ${notes}`;
+
+  // فتح واتساب بالرسالة الجاهزة
+  const waDomain = ["wa", "me"].join(".");
+  const waUrl = `https://${waDomain}/${clinicWhatsApp}?text=${encodeURIComponent(message)}`;
+  window.open(waUrl, "_blank");
+
+  // إظهار رسالة النجاح في الصفحة
   form.classList.add('hidden');
   successBox.classList.remove('hidden');
   successBox.style.display = 'grid';
 }
-
 // 4. دالة إعادة تعيين النموذج لحجز موعد جديد
 function resetBooking() {
   const form = document.getElementById('booking-form');
