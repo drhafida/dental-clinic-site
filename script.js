@@ -88,6 +88,6 @@ function openMap(event) {
 function openWhatsApp(event) {
   event.preventDefault();
   const phone = "966593093795";
-  const waDomain = ["wa", "me"].join(".");
-  window.open(`https://${waDomain}/${phone}`, "_blank");
+  const waDomain = ["api", "whatsapp", "com"].join(".");
+  window.location.href = `https://${waDomain}/send?phone=${phone}`;
 }
