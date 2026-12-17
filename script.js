@@ -83,3 +83,11 @@ function openMap(event) {
   const path = ["", "?q="].join("/");
   window.open("https://" + domain + path + address, "_blank");
 }
+
+// 7. دالة فتح محادثة واتساب مباشرة من التذييل
+function openWhatsApp(event) {
+  event.preventDefault();
+  const phone = "966593093795";
+  const waDomain = ["wa", "me"].join(".");
+  window.open(`https://${waDomain}/${phone}`, "_blank");
+}
