@@ -717,3 +717,16 @@ button {
     font-size: 2.25rem;
   }
 }
+.main-header {
+  z-index: 1000 !important;
+}
+
+.mobile-nav {
+  position: relative;
+  z-index: 9999 !important;
+}
+
+.mobile-nav button {
+  position: relative;
+  z-index: 10000 !important;
+}
