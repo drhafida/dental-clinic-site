@@ -44,3 +44,9 @@ function resetBooking() {
   successBox.classList.add('hidden');
   successBox.style.display = '';
 }
+
+// 5. دالة تحديث السنة الحالية في حقوق النشر
+const yearSpan = document.getElementById('current-year');
+if (yearSpan) {
+  yearSpan.textContent = new Date().getFullYear();
+}
