@@ -50,9 +50,7 @@ function submitAppointment(event) {
     `📝 *ملاحظات:* ${notes}`;
 
   // فتح واتساب بالرسالة الجاهزة
-  const host = ["api", "whatsapp", "com"].join(".");
-  const query = "send?phone=" + clinicWhatsApp + "&text=" + encodeURIComponent(message);
-  window.location.href = "https://" + host + "/" + query;
+  window.location.href = `whatsapp://send?phone=${clinicWhatsApp}&text=${encodeURIComponent(message)}`;
 
   // إظهار رسالة النجاح في الصفحة
   form.classList.add('hidden');
