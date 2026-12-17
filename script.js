@@ -50,7 +50,6 @@ const yearSpan = document.getElementById('current-year');
 if (yearSpan) {
   yearSpan.textContent = new Date().getFullYear();
 }
-
 // 6. دالة فتح موقع العيادة في خرائط جوجل
 function openMap(event) {
   event.preventDefault();
