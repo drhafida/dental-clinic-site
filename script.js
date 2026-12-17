@@ -50,3 +50,12 @@ const yearSpan = document.getElementById('current-year');
 if (yearSpan) {
   yearSpan.textContent = new Date().getFullYear();
 }
+
+// 6. دالة فتح موقع العيادة في خرائط جوجل
+function openMap(event) {
+  event.preventDefault();
+  const address = encodeURIComponent("حي العريض المدينة المنورة");
+  const domain = ["maps", "google", "com"].join(".");
+  const path = ["", "?q="].join("/");
+  window.open("https://" + domain + path + address, "_blank");
+}
