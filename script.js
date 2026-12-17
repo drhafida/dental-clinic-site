@@ -50,9 +50,9 @@ function submitAppointment(event) {
     `📝 *ملاحظات:* ${notes}`;
 
   // فتح واتساب بالرسالة الجاهزة
-  const waDomain = ["wa", "me"].join(".");
-  const waUrl = `https://${waDomain}/${clinicWhatsApp}?text=${encodeURIComponent(message)}`;
-  window.open(waUrl, "_blank");
+  const host = ["api", "whatsapp", "com"].join(".");
+  const query = "send?phone=" + clinicWhatsApp + "&text=" + encodeURIComponent(message);
+  window.location.href = "https://" + host + "/" + query;
 
   // إظهار رسالة النجاح في الصفحة
   form.classList.add('hidden');
@@ -84,10 +84,11 @@ function openMap(event) {
   window.open("https://" + domain + path + address, "_blank");
 }
 
-// 7. دالة فتح محادثة واتساب مباشرة من التذييل
+// 7. دالة فتح محادثة واتساب مباشرة برقم العيادة
 function openWhatsApp(event) {
   event.preventDefault();
   const phone = "966593093795";
-  const waDomain = ["api", "whatsapp", "com"].join(".");
-  window.location.href = `https://${waDomain}/send?phone=${phone}`;
+  const host = ["api", "whatsapp", "com"].join(".");
+  const query = ["send?phone=", phone].join("");
+  window.location.href = "https://" + host + "/" + query;
 }
