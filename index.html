@@ -284,17 +284,48 @@
 
   <!-- تذييل الصفحة و معلومات التواصل-->
   <footer id="contact" class="main-footer">
-    <div class="container footer-content">
-      <div class="footer-brand">
-        <div class="footer-logo-row">
-          <img src="logo.jpeg" alt="عيادات الزيتونة الذهبية" class="footer-logo" />
-          <strong class="footer-title">الزيتونة الذهبية</strong>
-        </div>
-        <p class="footer-desc">رعاية أسنان حديثة، بلمسة إنسانية لكل أفراد العائلة</p>
-        <p class="footer-copy">جميع الحقوق محفوظة © <span id="current-year"></span> عيادات الزيتونة الذهبية</p>
+  <div class="container footer-grid">
+    
+    <!-- العمود 1: الهوية والوصف -->
+    <div class="footer-col footer-brand">
+      <div class="footer-logo-row">
+        <img src="logo.jpeg" alt="عيادات الزيتونة الذهبية" class="footer-logo">
+        <strong class="footer-title">الزيتونة الذهبية</strong>
       </div>
+      <p class="footer-desc">رعاية أسنان حديثة، بلمسة إنسانية لكل أفراد العائلة.</p>
+      <p class="footer-license">مرخصة من وزارة الصحة السعودية</p>
     </div>
-  </footer>
+
+    <!-- العمود 2: روابط سريعة -->
+    <div class="footer-col">
+      <h4 class="footer-heading">روابط سريعة</h4>
+      <ul class="footer-links">
+        <li><a href="#about" onclick="event.preventDefault(); scrollToSection('about')">من نحن</a></li>
+        <li><a href="#services" onclick="event.preventDefault(); scrollToSection('services')">خدماتنا العلاجية</a></li>
+        <li><a href="#booking" onclick="event.preventDefault(); scrollToSection('booking')">احجز موعدك</a></li>
+      </ul>
+    </div>
+
+    <!-- العمود 3: تواصل معنا وساعات العمل -->
+    <div class="footer-col">
+      <h4 class="footer-heading">تواصل معنا</h4>
+      <ul class="footer-contact">
+        <li>📍 المدينة المنورة - طريق الملك عبدالله</li>
+        <li>📞 <a href="tel:+966500000000" dir="ltr">+966 50 000 0000</a></li>
+        <li>💬 <a href="https://wa.me" target="_blank">تواصل عبر واتساب</a></li>
+        <li>🕒 السبت - الخميس: 9:00 ص - 10:00 م</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- شريط حقوق النشر السفلي -->
+  <div class="footer-bottom">
+    <div class="container">
+      <p class="footer-copy">جميع الحقوق محفوظة &copy; <span id="current-year"></span> عيادات الزيتونة الذهبية</p>
+    </div>
+  </div>
+</footer>
 
   <script src="script.js"></script>
 </body>
