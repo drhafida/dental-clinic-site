@@ -292,6 +292,11 @@ button {
   gap: 0.5rem;
 }
 
+.hero-features svg {
+  color: #c5a059;
+  stroke: #c5a059;
+}
+
 /* البطاقة الواجهة الجانبية */
 .hero-card {
   border: 1px solid #d9c5a0;
@@ -472,9 +477,15 @@ button {
   height: 1.5rem;
   flex-shrink: 0;
   place-items: center;
-  border: 1px solid #20201f;
+  border: 1px solid #c5a059;
+  background-color: rgba(197, 160, 89, 0.08);
+  color: #c5a059;
 }
 
+.check-box svg {
+  color: #c5a059;
+  stroke: #c5a059;
+}
 .about-item p {
   font-size: 0.875rem;
   color: #666662;
