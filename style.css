@@ -287,31 +287,19 @@ button {
 }
 
 /* البطاقة الواجهة الجانبية */
-.hero-card-wrapper {
-  border: 2px solid #20201f;
-  background-color: #ececea;
-  padding: 0.75rem;
-  width: 100%;
-  overflow: hidden;
-}
-
 .hero-card {
   border: 1px solid #d9c5a0;
   width: 100%;
-  height: 400px;
+  height: auto;
   padding: 0;
   overflow: hidden;
 }
 
 .hero-card img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
-}.hero-card h2 {
-  font-size: 1.5rem;
-  font-weight: 700;
-}
+} 
 
 .hero-card .location {
   margin-top: 0.5rem;
