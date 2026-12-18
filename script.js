@@ -1,5 +1,7 @@
-// 1. دالة التمرير السلس للأقسام وإغلاق قائمة الجوال تلقائياً عند الاختيار
-function scrollToSection(id) {
+/* ========================================================================
+   1. دالة التمرير السلس للأقسام وإغلاق قائمة الجوال تلقائياً عند الاختيار
+   ======================================================================== */
+   function scrollToSection(id) {
   const mobileMenu = document.getElementById('mobile-menu');
   const iconMenu = document.getElementById('icon-menu');
   const iconClose = document.getElementById('icon-close');
@@ -20,15 +22,19 @@ function scrollToSection(id) {
     }
   }, 150);
 }
-// 2. دالة فتح وإغلاق قائمة الجوال وتبديل الأيقونات
-function toggleMenu() {
+/* ==================================================
+   2. دالة فتح وإغلاق قائمة الجوال وتبديل الأيقونات
+   ================================================== */
+   function toggleMenu() {
   document.getElementById('mobile-menu').classList.toggle('hidden');
   document.getElementById('icon-menu').classList.toggle('hidden');
   document.getElementById('icon-close').classList.toggle('hidden');
 }
 
-// 3. دالة إرسال نموذج حجز الموعد إلى واتساب وإظهار رسالة التأكيد
-function submitAppointment(event) {
+/* ===================================================================
+   3. دالة إرسال نموذج حجز الموعد إلى واتساب وإظهار رسالة التأكيد
+   =================================================================== */
+   function submitAppointment(event) {
   event.preventDefault();
   const form = document.getElementById('booking-form');
   const successBox = document.getElementById('booking-success');
@@ -61,7 +67,9 @@ function submitAppointment(event) {
   successBox.classList.remove('hidden');
   successBox.style.display = 'grid';
 }
-// 4. دالة إعادة تعيين النموذج لحجز موعد جديد
+/* =============================================
+   4. دالة إعادة تعيين النموذج لحجز موعد جديد
+   ============================================= */
 function resetBooking() {
   const form = document.getElementById('booking-form');
   const successBox = document.getElementById('booking-success');
@@ -72,12 +80,16 @@ function resetBooking() {
   successBox.style.display = '';
 }
 
-// 5. دالة تحديث السنة الحالية في حقوق النشر
+/* =========================================
+   5. دالة تحديث السنة الحالية في حقوق النشر
+   ========================================= */
 const yearSpan = document.getElementById('current-year');
 if (yearSpan) {
   yearSpan.textContent = new Date().getFullYear();
 }
-// 6. دالة فتح موقع العيادة في خرائط جوجل
+/* =========================================
+   6. دالة فتح موقع العيادة في خرائط جوجل
+   ========================================= */
 function openMap(event) {
   event.preventDefault();
   const address = encodeURIComponent("حي العريض المدينة المنورة");
@@ -86,7 +98,9 @@ function openMap(event) {
   window.open("https://" + domain + path + address, "_blank");
 }
 
-// 7. دالة فتح محادثة واتساب مباشرة برقم العيادة
+/* ================================================
+   7. دالة فتح محادثة واتساب مباشرة برقم العيادة
+   ================================================ */
 function openWhatsApp(event) {
   event.preventDefault();
   const phone = "966593093795";
