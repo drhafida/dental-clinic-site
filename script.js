@@ -1,21 +1,27 @@
 // 1. دالة التمرير السلس للأقسام وإغلاق قائمة الجوال تلقائياً عند الاختيار
 function scrollToSection(id) {
-  const element = document.getElementById(id);
-  if (element) {
-    element.scrollIntoView({ behavior: 'smooth' });
-  }
-
   const mobileMenu = document.getElementById('mobile-menu');
   const iconMenu = document.getElementById('icon-menu');
   const iconClose = document.getElementById('icon-close');
 
-  if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-    mobileMenu.classList.add('hidden');
-    iconMenu.classList.remove('hidden');
-    iconClose.classList.add('hidden');
-  }
-}
+  if (mobileMenu) mobileMenu.classList.add('hidden');
+  if (iconMenu) iconMenu.classList.remove('hidden');
+  if (iconClose) iconClose.classList.add('hidden');
 
+  setTimeout(function() {
+    const element = document.getElementById(id);
+    if (element) {
+      const headerOffset = 80;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    }
+  }, 150);
+}
 // 2. دالة فتح وإغلاق قائمة الجوال وتبديل الأيقونات
 function toggleMenu() {
   document.getElementById('mobile-menu').classList.toggle('hidden');
