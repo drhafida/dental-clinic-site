@@ -204,12 +204,18 @@ button {
   width: fit-content;
   align-items: center;
   gap: 0.5rem;
-  border: 1px solid #aaa9a3;
+  border: 1px solid #c5a059;
+  background-color: rgba(197, 160, 89, 0.08);
   padding: 0.5rem 0.75rem;
   font-size: 0.75rem;
   font-weight: 600;
 }
 
+.badge svg,
+.badge i {
+  color: #c5a059;
+  stroke: #c5a059;
+}
 .hero-title {
   max-width: 42rem;
   text-align: center;
