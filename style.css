@@ -775,3 +775,11 @@ button {
   position: relative;
   z-index: 10000 !important;
 }
+
+input[type="date"] {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: block;
+  min-height: 3rem;
+}
