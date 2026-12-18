@@ -12,13 +12,11 @@ function scrollToSection(id) {
     const element = document.getElementById(id);
     if (element) {
       const headerOffset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      const top = element.getBoundingClientRect().top + (window.scrollY || document.documentElement.scrollTop || document.body.scrollTop) - headerOffset;
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
+      window.scrollTo({ top: top, behavior: 'smooth' });
+      document.documentElement.scrollTo({ top: top, behavior: 'smooth' });
+      document.body.scrollTo({ top: top, behavior: 'smooth' });
     }
   }, 150);
 }
