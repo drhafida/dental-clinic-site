@@ -1,7 +1,32 @@
-/* ========================================================================
-   1. دالة التمرير السلس للأقسام وإغلاق قائمة الجوال تلقائياً عند الاختيار
-   ======================================================================== */
-   function scrollToSection(id) {
+/* =========================================================
+   1. دالة التمرير الناعم والتنقل السلس وإغلاق قائمة الجوال
+   ========================================================= */
+function smoothScrollTo(targetPosition, duration = 900) {
+  const startPosition = window.scrollY;
+  const distance = targetPosition - startPosition;
+  let startTime = null;
+
+  function animation(currentTime) {
+    if (startTime === null) startTime = currentTime;
+    const timeElapsed = currentTime - startTime;
+    const progress = Math.min(timeElapsed / duration, 1);
+
+    // معادلة التباطؤ التدريجي الناعم (Ease-in-out)
+    const ease = progress < 0.5
+      ? 4 * progress * progress * progress
+      : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+    window.scrollTo(0, startPosition + distance * ease);
+
+    if (timeElapsed < duration) {
+      requestAnimationFrame(animation);
+    }
+  }
+
+  requestAnimationFrame(animation);
+}
+
+function scrollToSection(id) {
   const mobileMenu = document.getElementById('mobile-menu');
   const iconMenu = document.getElementById('icon-menu');
   const iconClose = document.getElementById('icon-close');
@@ -14,11 +39,8 @@
     const element = document.getElementById(id);
     if (element) {
       const headerOffset = 130;
-      const top = element.getBoundingClientRect().top + (window.scrollY || document.documentElement.scrollTop || document.body.scrollTop) - headerOffset;
-
-      window.scrollTo({ top: top, behavior: 'smooth' });
-      document.documentElement.scrollTo({ top: top, behavior: 'smooth' });
-      document.body.scrollTo({ top: top, behavior: 'smooth' });
+      const top = element.getBoundingClientRect().top + window.scrollY - headerOffset;
+      smoothScrollTo(top, 900);
     }
   }, 150);
 }
@@ -123,18 +145,19 @@ if (localStorage.getItem("theme") === "dark") {
 }
 
 /* =========================================================
-   9. ضبط مكان التمرير في الآيفون عند الانتقال من صفحة لأخرى
+   9. ضبط مكان التمرير الناعم عند الانتقال من صفحة لأخرى
    ========================================================= */
-window.addEventListener("load", () => {
-  if (window.location.hash) {
+if (window.location.hash) {
+  window.scrollTo(0, 0);
+  window.addEventListener("load", () => {
     const id = window.location.hash.substring(1);
     const element = document.getElementById(id);
     if (element) {
       setTimeout(() => {
         const headerOffset = 130;
         const top = element.getBoundingClientRect().top + window.scrollY - headerOffset;
-        window.scrollTo({ top: top, behavior: "smooth" });
-      }, 200);
+        smoothScrollTo(top, 1000);
+      }, 150);
     }
-  }
-});
+  });
+}
