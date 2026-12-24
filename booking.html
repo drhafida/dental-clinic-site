@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>حجز موعد - عيادات الزيتونة الذهبية</title>
   <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=5">
   <style>.brand-logo, .footer-logo-row img { width: 45px !important; height: 45px !important; object-fit: cover; border-radius: 50%; }</style>
 </head>
 <body>
@@ -27,10 +27,10 @@
       </button>
 
       <nav class="desktop-nav">
-        <button onclick="window.location.href='index.html#services'">خدماتنا</button>
-        <button onclick="window.location.href='index.html#doctors'">أطباؤنا</button>
+        <button onclick="window.location.href='index.html?section=services'">خدماتنا</button>
+        <button onclick="window.location.href='index.html?section=doctors'">أطباؤنا</button>
         <button onclick="scrollToSection('about')">مميزاتنا</button>
-        <button onclick="window.location.href='index.html#contact'">اتصل بنا</button>
+        <button onclick="window.location.href='index.html?section=contact'">اتصل بنا</button>
       </nav>
 
       <button onclick="window.location.href='booking.html'" class="btn-primary desktop-btn">
@@ -46,10 +46,10 @@
     </div>
 
     <nav id="mobile-menu" class="mobile-nav hidden">
-  <button onclick="window.location.href='index.html#services'">خدماتنا</button>
-  <button onclick="window.location.href='index.html#doctors'">أطباؤنا</button>
+  <button onclick="window.location.href='index.html?section=services'">خدماتنا</button>
+  <button onclick="window.location.href='index.html?section=doctors'">أطباؤنا</button>
   <button onclick="scrollToSection('about')">مميزاتنا</button>
-  <button onclick="window.location.href='index.html#contact'">اتصل بنا</button>
+  <button onclick="window.location.href='index.html?section=contact'">اتصل بنا</button>
   <button onclick="scrollToSection('booking')" class="btn-primary mobile-book-btn">احجز موعد</button>
 </nav>
   </header>
@@ -166,9 +166,9 @@
     <!-- العمود 2: روابط سريعة -->
     <div class="footer-col">
       <ul class="footer-links">
-          <li><a href="booking.html#about">من نحن</a></li>
-          <li><a href="index.html#services">خدماتنا العلاجية</a></li>
-          <li><a href="booking.html">احجز موعدك</a></li>
+          <li><a href="booking.html?section=about">من نحن</a></li>
+          <li><a href="index.html?section=services">خدماتنا العلاجية</a></li>
+          <li><a href="booking.html?section=booking">احجز موعدك</a></li>
         </ul>
     </div>
 
@@ -194,7 +194,7 @@
   </div>
 </footer>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=6"></script>
   <script>
   document.querySelectorAll('input[required], select[required], textarea[required]').forEach(function(field) {
     field.oninvalid = function(e) {

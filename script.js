@@ -40,7 +40,7 @@ function scrollToSection(id) {
     if (element) {
       const headerOffset = 130;
       const top = element.getBoundingClientRect().top + window.scrollY - headerOffset;
-      smoothScrollTo(top, 900);
+      smoothScrollTo(top, 1200);
     }
   }, 150);
 }
@@ -147,17 +147,18 @@ if (localStorage.getItem("theme") === "dark") {
 /* =========================================================
    9. ضبط مكان التمرير الناعم عند الانتقال من صفحة لأخرى
    ========================================================= */
-if (window.location.hash) {
-  window.scrollTo(0, 0);
-  window.addEventListener("load", () => {
-    const id = window.location.hash.substring(1);
-    const element = document.getElementById(id);
+window.addEventListener("load", () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const sectionId = urlParams.get("section") || window.location.hash.substring(1);
+
+  if (sectionId) {
+    const element = document.getElementById(sectionId);
     if (element) {
       setTimeout(() => {
         const headerOffset = 130;
         const top = element.getBoundingClientRect().top + window.scrollY - headerOffset;
-        smoothScrollTo(top, 1000);
+        smoothScrollTo(top, 1200);
       }, 150);
     }
-  });
-}
+  }
+});

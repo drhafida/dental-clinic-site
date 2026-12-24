@@ -10,7 +10,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 6rem;
 }
 
@@ -894,4 +893,20 @@ body.dark-mode input[type="date"] {
 body.dark-mode footer {
   background-color: #0d0f12 !important;
   color: #9ca3af !important;
+}
+
+/* =========================================================
+   10. حركة ظهور ناعمة للصفحة تخفي ومضة الانتقال
+   ========================================================= */
+body {
+  animation: fadeInPage 0.4s ease-in-out;
+}
+
+@keyframes fadeInPage {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
 }
