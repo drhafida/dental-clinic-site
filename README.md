@@ -3,7 +3,7 @@
 An interactive website designed for **Golden Olive Dental Clinics**, aimed at delivering a modern and seamless digital experience that allows visitors to explore dental and cosmetic treatments, learn about the clinic, and easily get in touch to book appointments.
 
 ## Live Website
-- **GitHub Pages:** [Visit Live Website](https://github.io)
+- **GitHub Pages:** [Visit Live Website](https://drhafida.github.io/dental-clinic-site/)
 
 ## Website Pages
 - **`index.html` (Home Page):** Showcases the clinic's vision, dental services, medical specialists, and contact details.
