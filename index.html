@@ -28,11 +28,11 @@
       <nav class="desktop-nav">
         <button onclick="scrollToSection('services')">خدماتنا</button>
         <button onclick="scrollToSection('doctors')">أطباؤنا</button>
-        <button onclick="scrollToSection('about')">مميزاتنا</button>
+        <button onclick="window.location.href='booking.html#about'">مميزاتنا</button>
         <button onclick="scrollToSection('contact')">اتصل بنا</button>
       </nav>
 
-      <button onclick="scrollToSection('booking')" class="btn-primary desktop-btn">
+      <button onclick="window.location.href='booking.html'" class="btn-primary desktop-btn">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>
         احجز موعد
       </button>
@@ -47,9 +47,9 @@
     <nav id="mobile-menu" class="mobile-nav hidden">
       <button onclick="scrollToSection('services')">خدماتنا</button>
       <button onclick="scrollToSection('doctors')">أطباؤنا</button>
-      <button onclick="scrollToSection('about')">مميزاتنا</button>
+      <button onclick="window.location.href='booking.html#about'">مميزاتنا</button>
       <button onclick="scrollToSection('contact')">اتصل بنا</button>
-      <button onclick="scrollToSection('booking')" class="mobile-book-btn">احجز موعد</button>
+      <button onclick="window.location.href='booking.html'" class="btn-primary mobile-book-btn">احجز موعد</button>
     </nav>
   </header>
 
@@ -68,7 +68,7 @@
           نجمع بين الخبرة الطبية وأحدث التقنيات لنمنحك تجربة علاجية آمنة ومريحة
         </p>
         <div class="hero-actions">
-          <button onclick="scrollToSection('booking')" class="btn-solid">
+          <button onclick="window.location.href='booking.html'" class="btn-solid">
             احجز استشارتك
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="flip-icon"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
           </button>
@@ -192,97 +192,6 @@
       </div>
     </section>
 
-    <!-- مميزات العيادة و الحجز-->
-    <section id="about" class="section-white">
-      <div class="container about-grid">
-        <div>
-          <span class="section-subtitle">لماذا تختارنا</span>
-          <h2 class="section-title">رعاية متكاملة مصممة لراحتك</h2>
-          <p class="about-desc">
-            في عيادات الزيتونة الذهبية نؤمن بأن زيارة طبيب الأسنان يجب أن تكون تجربة مريحة ومطمئنة، لذلك نحرص على توفير أحدث أجهزة التشخيص والعلاج بدون ألم.
-          </p>
-          <div class="about-list">
-            <div class="about-item">
-              <span class="check-box">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6" /></svg>
-              </span>
-              <div>
-                <strong>أحدث تقنيات التصوير الرقمي</strong>
-                <p>تشخيص دقيق وخطط علاجية واضحة قبل البدء.</p>
-              </div>
-            </div>
-            <div class="about-item">
-              <span class="check-box">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6" /></svg>
-              </span>
-              <div>
-                <strong>عناية خاصة للأطفال والكبار</strong>
-                <p>بيئة هادئة وفريق طبي متمرس للتعامل مع جميع الأعمار.</p>
-              </div>
-            </div>
-          </div>
-          <div class="stats-grid" style="margin-top: 2rem;">
-  <div class="stat-item">
-    <h3>+5000</h3>
-    <p>ابتسامة سعيدة</p>
-  </div>
-  <div class="stat-item">
-    <h3>+15</h3>
-    <p>سنة من الخبرة</p>
-  </div>
-</div>
-        </div>
-
-        <div id="booking" class="booking-box">
-          <div id="booking-success" class="booking-success hidden">
-            <div>
-              <span class="success-icon">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 4 4L19 6" /></svg>
-              </span>
-              <h3>تم استلام طلبك بنجاح</h3>
-              <p>شكراً لك، سيتواصل معك فريق الاستقبال قريباً لتأكيد موعدك.</p>
-              <button onclick="resetBooking()" class="reset-btn">احجز موعد آخر</button>
-            </div>
-          </div>
-
-          <form id="booking-form" onsubmit="submitAppointment(event)">
-            <div class="form-grid">
-              <label>
-                الاسم الكامل
-                <input required name="name" placeholder="اسمك" />
-              </label>
-              <label>
-                رقم الجوال
-                <input required name="phone" type="tel" dir="ltr" class="text-right" placeholder="(05X) XXX-XXXX" />
-              </label>
-              <label>
-                الخدمات
-                <select required name="service">
-                  <option value="" disabled selected>اختر الخدمة</option>
-                  <option>فحص عام للأسنان</option>
-                  <option>استشارة تجميلية</option>
-                  <option>علاج وترميم الأسنان</option>
-                  <option>طوارئ</option>
-                </select>
-              </label>
-              <label>
-                تاريخ الحجز
-                <input required name="date" type="text" title="يرجى تعبئة هذا الحقل" placeholder="يوم / شهر / سنة" onfocus="(this.type='date'); try{this.showPicker()}catch(e){}" onblur="if(!this.value)this.type='text'" oninvalid="this.setCustomValidity('يرجى تعبئة هذا الحقل')" oninput="this.setCustomValidity('')">
-              </label>
-              <label class="full-span">
-                هل هناك أي ملاحظات تود إخبارنا بها؟
-                <textarea name="message" rows="3" placeholder="اكتب ملاحظتك هنا"></textarea>
-              </label>
-            </div>
-            <button type="submit" class="submit-btn">
-              إرسال طلب الحجز
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="flip-icon"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
-            </button>
-            <p class="form-note">هذا طلب حجز مبدئي، وسنتواصل معك لتأكيد الموعد.</p>
-          </form>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- تذييل الصفحة و معلومات التواصل-->
@@ -303,10 +212,10 @@
     <div class="footer-col">
       <h4 class="footer-heading">روابط سريعة</h4>
       <ul class="footer-links">
-        <li><a href="#about" onclick="event.preventDefault(); scrollToSection('about')">من نحن</a></li>
-        <li><a href="#services" onclick="event.preventDefault(); scrollToSection('services')">خدماتنا العلاجية</a></li>
-        <li><a href="#booking" onclick="event.preventDefault(); scrollToSection('booking')">احجز موعدك</a></li>
-      </ul>
+          <li><a href="booking.html#about">من نحن</a></li>
+          <li><a href="index.html#services">خدماتنا العلاجية</a></li>
+          <li><a href="booking.html">احجز موعدك</a></li>
+        </ul>
     </div>
 
     <!-- العمود 3: تواصل معنا وساعات العمل -->

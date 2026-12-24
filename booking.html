@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حجز موعد - عيادات الزيتونة الذهبية</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>.brand-logo, .footer-logo-row img { width: 45px !important; height: 45px !important; object-fit: cover; border-radius: 50%; }</style>
+</head>
+<body>
+
+  <!-- شريط الترحيب العلوي-->
+  <div class="top-bar">
+    أهلاً بكم في عيادات الزيتونة الذهبية
+  </div>
+
+  <!-- رأس الصفحة و القائمة-->
+  <header class="main-header">
+    <div class="container header-content">
+      <button onclick="window.location.href='index.html'" class="brand-btn">
+        <img src="logo.jpeg" alt="عيادات الزيتونة الذهبية" class="brand-logo" />
+        <div class="brand-text">
+          <strong>الزيتونة الذهبية</strong>
+          <span>رعاية أسنان عالية</span>
+        </div>
+      </button>
+
+      <nav class="desktop-nav">
+        <button onclick="window.location.href='index.html#services'">خدماتنا</button>
+        <button onclick="window.location.href='index.html#doctors'">أطباؤنا</button>
+        <button onclick="window.location.href='index.html#about'">مميزاتنا</button>
+        <button onclick="window.location.href='index.html#contact'">اتصل بنا</button>
+      </nav>
+
+      <button onclick="window.location.href='booking.html'" class="btn-primary desktop-btn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="11" x2="21" y2="11"/></svg>
+        احجز موعد
+      </button>
+      <button onclick="toggleDarkMode()" class="theme-toggle">الوضع الليلي</button>
+
+      <button onclick="toggleMenu()" class="mobile-menu-btn" aria-label="القائمة">
+        <svg id="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg id="icon-close" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <nav id="mobile-menu" class="mobile-nav hidden">
+      <button onclick="window.location.href='index.html#services'">خدماتنا</button>
+      <button onclick="window.location.href='index.html#doctors'">أطباؤنا</button>
+      <button onclick="window.location.href='index.html#about'">مميزاتنا</button>
+      <button onclick="window.location.href='index.html#contact'">اتصل بنا</button>
+      <button onclick="window.location.href='booking.html'" class="btn-primary mobile-book-btn">احجز موعد</button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- مميزات العيادة و الحجز-->
+    <section id="about" class="section-white">
+      <div class="container about-grid">
+        <div>
+          <span class="section-subtitle">لماذا تختارنا</span>
+          <h2 class="section-title">رعاية متكاملة مصممة لراحتك</h2>
+          <p class="about-desc">
+            في عيادات الزيتونة الذهبية نؤمن بأن زيارة طبيب الأسنان يجب أن تكون تجربة مريحة ومطمئنة، لذلك نحرص على توفير أحدث أجهزة التشخيص والعلاج بدون ألم.
+          </p>
+          <div class="about-list">
+            <div class="about-item">
+              <span class="check-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6" /></svg>
+              </span>
+              <div>
+                <strong>أحدث تقنيات التصوير الرقمي</strong>
+                <p>تشخيص دقيق وخطط علاجية واضحة قبل البدء.</p>
+              </div>
+            </div>
+            <div class="about-item">
+              <span class="check-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6" /></svg>
+              </span>
+              <div>
+                <strong>عناية خاصة للأطفال والكبار</strong>
+                <p>بيئة هادئة وفريق طبي متمرس للتعامل مع جميع الأعمار.</p>
+              </div>
+            </div>
+          </div>
+          <div class="stats-grid" style="margin-top: 2rem;">
+  <div class="stat-item">
+    <h3>+5000</h3>
+    <p>ابتسامة سعيدة</p>
+  </div>
+  <div class="stat-item">
+    <h3>+15</h3>
+    <p>سنة من الخبرة</p>
+  </div>
+</div>
+        </div>
+
+        <div id="booking" class="booking-box">
+          <div id="booking-success" class="booking-success hidden">
+            <div>
+              <span class="success-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 4 4L19 6" /></svg>
+              </span>
+              <h3>تم استلام طلبك بنجاح</h3>
+              <p>شكراً لك، سيتواصل معك فريق الاستقبال قريباً لتأكيد موعدك.</p>
+              <button onclick="resetBooking()" class="reset-btn">احجز موعد آخر</button>
+            </div>
+          </div>
+
+          <form id="booking-form" onsubmit="submitAppointment(event)">
+            <div class="form-grid">
+              <label>
+                الاسم الكامل
+                <input required name="name" placeholder="اسمك" />
+              </label>
+              <label>
+                رقم الجوال
+                <input required name="phone" type="tel" dir="ltr" class="text-right" placeholder="(05X) XXX-XXXX" />
+              </label>
+              <label>
+                الخدمات
+                <select required name="service">
+                  <option value="" disabled selected>اختر الخدمة</option>
+                  <option>فحص عام للأسنان</option>
+                  <option>استشارة تجميلية</option>
+                  <option>علاج وترميم الأسنان</option>
+                  <option>طوارئ</option>
+                </select>
+              </label>
+              <label>
+                تاريخ الحجز
+                <input required name="date" type="text" title="يرجى تعبئة هذا الحقل" placeholder="يوم / شهر / سنة" onfocus="(this.type='date'); try{this.showPicker()}catch(e){}" onblur="if(!this.value)this.type='text'" oninvalid="this.setCustomValidity('يرجى تعبئة هذا الحقل')" oninput="this.setCustomValidity('')">
+              </label>
+              <label class="full-span">
+                هل هناك أي ملاحظات تود إخبارنا بها؟
+                <textarea name="message" rows="3" placeholder="اكتب ملاحظتك هنا"></textarea>
+              </label>
+            </div>
+            <button type="submit" class="submit-btn">
+              إرسال طلب الحجز
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="flip-icon"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+            </button>
+            <p class="form-note">هذا طلب حجز مبدئي، وسنتواصل معك لتأكيد الموعد.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- تذييل الصفحة و معلومات التواصل-->
+  <footer id="contact" class="main-footer">
+  <div class="container footer-grid">
+    
+    <!-- العمود 1: الهوية والوصف -->
+    <div class="footer-col footer-brand">
+      <div class="footer-logo-row">
+        <img src="logo.jpeg" alt="عيادات الزيتونة الذهبية" class="footer-logo">
+        <strong class="footer-title">الزيتونة الذهبية</strong>
+      </div>
+      <p class="footer-desc">رعاية أسنان حديثة، بلمسة إنسانية لكل أفراد العائلة.</p>
+      <p class="footer-license">مرخصة من وزارة الصحة السعودية</p>
+    </div>
+
+    <!-- العمود 2: روابط سريعة -->
+    <div class="footer-col">
+      <ul class="footer-links">
+          <li><a href="booking.html#about">من نحن</a></li>
+          <li><a href="index.html#services">خدماتنا العلاجية</a></li>
+          <li><a href="booking.html">احجز موعدك</a></li>
+        </ul>
+    </div>
+
+    <!-- العمود 3: تواصل معنا وساعات العمل -->
+    <div class="footer-col">
+      <h4 class="footer-heading">تواصل معنا</h4>
+      <ul class="footer-contact">
+        <li>📍 <a href="#" onclick="openMap(event)">المدينة المنورة - حي العريض</a></li>
+        <li>📱 <a href="tel:+966593093795" dir="ltr">+966 59 309 3795</a></li>
+        <li>💬 <a href="whatsapp://send?phone=966593093795">تواصل عبر واتساب</a></li>
+        <li>✉️ <a href="mailto:info@alzaitouna-clinic.com">info@alzaitouna-clinic.com</a></li>
+        <li>🕒 السبت - الخميس: 9:00 ص - 10:00 م</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- شريط حقوق النشر السفلي -->
+  <div class="footer-bottom">
+    <div class="container">
+      <p class="footer-copy">جميع الحقوق محفوظة &copy; <span id="current-year"></span> عيادات الزيتونة الذهبية</p>
+    </div>
+  </div>
+</footer>
+
+  <script src="script.js?v=2"></script>
+  <script>
+  document.querySelectorAll('input[required], select[required], textarea[required]').forEach(function(field) {
+    field.oninvalid = function(e) {
+      e.target.setCustomValidity('');
+      if (!e.target.validity.valid) {
+        e.target.setCustomValidity('يرجى تعبئة هذا الحقل');
+      }
+    };
+    field.oninput = function(e) {
+      e.target.setCustomValidity('');
+    };
+  });
+</script>
+</body>
+</html>
+
