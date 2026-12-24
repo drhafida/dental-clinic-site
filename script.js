@@ -108,3 +108,16 @@ function openWhatsApp(event) {
   const query = ["send?phone=", phone].join("");
   window.location.href = "https://" + host + "/" + query;
 }
+/* =========================================
+   8. دالة تفعيل وإلغاء الوضع الداكن بمرور الماوس
+   ========================================= */
+function toggleDarkMode() {
+  document.body.classList.toggle("dark-mode");
+  const isDark = document.body.classList.contains("dark-mode");
+  localStorage.setItem("theme", isDark ? "dark" : "light");
+}
+
+// استعادة وضع الإضاءة المحفوظ تلقائياً عند فتح الموقع
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark-mode");
+}
