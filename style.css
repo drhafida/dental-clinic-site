@@ -6,11 +6,12 @@
 * {
   box-sizing: border-box;
   margin: 0;
-  padding: 0;c
+  padding: 0;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
@@ -827,13 +828,17 @@ input[type="date"] {
 .theme-toggle {
   background: transparent;
   color: inherit;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(0, 0, 0, 0.2);
   border-radius: 4px;
   padding: 0.35rem 0.75rem;
   font-family: inherit;
   font-size: 0.85rem;
   cursor: pointer;
   transition: all 0.3s ease;
+}
+
+body.dark-mode .theme-toggle {
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
 .theme-toggle:hover {
