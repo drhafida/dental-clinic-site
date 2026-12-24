@@ -121,3 +121,20 @@ function toggleDarkMode() {
 if (localStorage.getItem("theme") === "dark") {
   document.body.classList.add("dark-mode");
 }
+
+/* =========================================================
+   9. ضبط مكان التمرير في الآيفون عند الانتقال من صفحة لأخرى
+   ========================================================= */
+window.addEventListener("load", () => {
+  if (window.location.hash) {
+    const id = window.location.hash.substring(1);
+    const element = document.getElementById(id);
+    if (element) {
+      setTimeout(() => {
+        const headerOffset = 130;
+        const top = element.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({ top: top, behavior: "smooth" });
+      }, 200);
+    }
+  }
+});
