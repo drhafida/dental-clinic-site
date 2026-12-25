@@ -28,3 +28,4 @@ An interactive website designed for **Golden Olive Dental Clinics**, aimed at de
 - **Fonts:** [Tajawal Font](https://google.com) via Google Fonts.
 - **Icons:** Custom inline SVG icons.
 - **Images:** Custom clinic logo and reception visuals optimized in WebP format.
+- **Developer:** Hafedah W (Individual Project)
