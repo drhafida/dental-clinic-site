@@ -13,3 +13,4 @@
 - **Observation:** Ran Google Lighthouse and PageSpeed Insights audits. Achieved **100/100** in Accessibility, Best Practices, and SEO. In local Chrome DevTools Lighthouse, Performance initially scored **86** due to a third-party antivirus script (`kaspersky-labs.com`) injected by the local machine and an image sizing notice for `reception.webp`.
 - **Fix:** Verified the live production site using **Google PageSpeed Insights** (Mobile & Desktop) to eliminate local extension interference, achieving **100/100 across all 4 metrics**. Used compressed `.webp` images and clean semantic HTML/CSS for fast loading.
 
+![نتيجة اختبار Lighthouse 100/100](lighthouse-score.png)
