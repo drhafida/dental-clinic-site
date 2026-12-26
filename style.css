@@ -752,7 +752,8 @@ button {
 
 @media (min-width: 768px) {
   .desktop-nav,
-  .desktop-btn {
+  .desktop-btn,
+  .btn-primary {
     display: flex;
   }
   .mobile-menu-btn,
