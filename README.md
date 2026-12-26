@@ -5,7 +5,7 @@ An interactive website designed for **Golden Olive Dental Clinics**, aimed at de
 ## Live Website
 - **GitHub Pages:** [Visit Live Website](https://drhafida.github.io/dental-clinic-site/)
 - ## Website Interface
-![Golden Olive Dental Clinics Interface](screenshot.website-interface.png)
+![Golden Olive Dental Clinics Interface](screenshot.website-interface.jpeg)
 
 ## Website Pages
 - **`index.html` (Home Page):** Showcases the clinic's vision, dental services, medical specialists, and contact details.
@@ -26,6 +26,8 @@ An interactive website designed for **Golden Olive Dental Clinics**, aimed at de
 
 ## Credits & Sources
 - **Fonts:** [Tajawal Font](https://google.com) via Google Fonts.
-- **Icons:** Custom inline SVG icons.
-- **Images:** Custom clinic logo and reception visuals optimized in WebP format.
-- **Developer:** Hafedah W (Individual Project)
+- **Images & Optimization:** Custom clinic logo and reception visuals compressed and converted to WebP format using [Squoosh](https://squoosh.app).
+- **Icons:** Custom inline SVG icons (no external icon libraries used).
+- **External Integrations:** WhatsApp Web API (for appointment booking messages) and Google Maps (for clinic location).
+- **Hosting & Performance Testing:** Deployed on GitHub Pages and audited using Google Lighthouse (100/100 score).
+- **Developer:** Hafedah W (Individual Project).
