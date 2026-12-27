@@ -76,9 +76,11 @@ button {
 
 .header-content {
   display: flex;
-  height: 5rem;
+  min-height: 5rem;
+  padding: 0.5rem 0;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
 }
 
 .brand-logo {
@@ -94,17 +96,19 @@ button {
   border-radius: 9999px;
   border: 1px solid #20201f;
   object-fit: cover;
+  flex-shrink: 0;
 }
 
 .brand-text strong {
   display: block;
-  font-size: 1.125rem;
-  line-height: 1;
+  font-size: 1rem;
+  line-height: 1.25;
 }
 
 .brand-text span {
-  font-size: 11px;
-  letter-spacing: 0.05em;
+  display: block;
+  font-size: 10px;
+  margin-top: 2px;
   color: #666662;
 }
 
